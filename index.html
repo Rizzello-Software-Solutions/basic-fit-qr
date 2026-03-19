@@ -17,6 +17,166 @@
     color: #fff;
   }
 
+  /* ── Lock screen ── */
+  .lock-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    animation: fadeIn .4s ease;
+  }
+
+  .lock-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+
+  .lock-title {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .lock-input {
+    width: 260px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    background: #1a1a1a;
+    color: #eee;
+    font-size: 15px;
+    text-align: center;
+    outline: none;
+    transition: border-color .15s;
+    -webkit-text-security: disc;
+  }
+  .lock-input:focus { border-color: #6366f1; }
+  .lock-input.shake {
+    animation: shake .4s ease;
+    border-color: #ef4444;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+  }
+
+  .lock-hint {
+    font-size: 12px;
+    color: #444;
+  }
+
+  /* ── Profile picker ── */
+  .profile-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    animation: fadeIn .4s ease;
+  }
+
+  .profile-title {
+    font-size: 14px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+  }
+
+  .profile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 300px;
+  }
+
+  .profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    background: #1a1a1a;
+    border: 1px solid #282828;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .profile-btn:hover {
+    background: #202020;
+    border-color: #6366f1;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(99,102,241,.15);
+  }
+
+  .profile-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .profile-info { display: flex; flex-direction: column; gap: 3px; }
+  .profile-name { font-size: 16px; font-weight: 600; }
+  .profile-card {
+    font-size: 12px;
+    color: #666;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+
+  /* ── QR screen ── */
+  .app-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    animation: fadeIn .4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 12px;
+    transition: background .15s;
+  }
+  .top-bar:hover { background: #1a1a1a; }
+
+  .top-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .top-name { font-size: 15px; font-weight: 600; }
+  .top-switch { font-size: 11px; color: #6366f1; margin-left: 4px; }
+
   .card {
     background: #1a1a1a;
     border-radius: 24px;
@@ -80,32 +240,6 @@
     color: #555;
   }
 
-  .toast {
-    position: fixed;
-    bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: linear-gradient(135deg, #6366f1, #a78bfa);
-    color: #fff;
-    padding: 12px 28px;
-    border-radius: 14px;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: .3px;
-    box-shadow: 0 8px 32px rgba(99,102,241,.4);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 500;
-    animation: toast-in 3.5s ease forwards;
-  }
-
-  @keyframes toast-in {
-    0%   { opacity: 0; transform: translateX(-50%) translateY(80px); }
-    12%  { opacity: 1; transform: translateX(-50%) translateY(0); }
-    75%  { opacity: 1; transform: translateX(-50%) translateY(0); }
-    100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
-  }
-
   .mode-label {
     font-size: 11px;
     color: #6366f1;
@@ -127,7 +261,7 @@
     color: #888;
     font-size: 20px;
     cursor: pointer;
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     transition: background .15s, color .15s;
@@ -230,27 +364,57 @@
     cursor: pointer;
     transition: background .15s;
   }
-  .btn-primary {
-    background: #6366f1;
-    color: #fff;
-  }
+  .btn-primary { background: #6366f1; color: #fff; }
   .btn-primary:hover { background: #5558e6; }
-  .btn-secondary {
-    background: #252525;
-    color: #ccc;
-  }
+  .btn-secondary { background: #252525; color: #ccc; }
   .btn-secondary:hover { background: #333; }
 
-  .btn-row {
-    display: flex;
-    gap: 8px;
-  }
+  .btn-row { display: flex; gap: 8px; }
   .btn-row .btn { flex: 1; }
 </style>
 </head>
 <body>
 
-<div class="toast">luca ist der beste</div>
+<!-- ── Lock screen ── -->
+<div class="lock-screen" id="lock-screen">
+  <div class="lock-icon">&#128274;</div>
+  <div class="lock-title">Enter password</div>
+  <input class="lock-input" id="lock-input" type="password" placeholder="Password" autofocus>
+  <div class="lock-hint">Press enter to unlock</div>
+</div>
+
+<!-- ── Profile picker ── -->
+<div class="profile-screen" id="profile-screen">
+  <div class="profile-title">Select profile</div>
+  <div class="profile-list" id="profile-list"></div>
+</div>
+
+<!-- ── QR screen ── -->
+<div class="app-screen" id="app-screen">
+  <div class="top-bar" id="top-bar">
+    <div class="top-avatar" id="top-avatar"></div>
+    <span class="top-name" id="top-name"></span>
+    <span class="top-switch">switch</span>
+  </div>
+
+  <div class="card">
+    <div class="mode-label" id="mode-label">Live</div>
+    <div class="qr-container">
+      <canvas id="qr"></canvas>
+    </div>
+    <div class="code-text" id="code-text"></div>
+    <div class="progress-wrap" id="progress-wrap">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress"></div>
+      </div>
+      <div class="progress-label">
+        <span>Next refresh</span>
+        <span id="timer">5.0s</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <button class="gear-btn" id="gear-btn">&#9881;</button>
 
@@ -264,7 +428,7 @@
     <div class="section-title">Member config</div>
     <div class="field">
       <label>Card Number</label>
-      <input type="text" id="cfg-card" value="V010476970">
+      <input type="text" id="cfg-card">
     </div>
     <div class="field">
       <label>GUID (comId)</label>
@@ -292,59 +456,100 @@
   </div>
 </div>
 
-<div class="card">
-  <div class="mode-label" id="mode-label">Live</div>
-  <div class="qr-container">
-    <canvas id="qr"></canvas>
-  </div>
-  <div class="code-text" id="code-text"></div>
-  <div class="progress-wrap" id="progress-wrap">
-    <div class="progress-bar">
-      <div class="progress-fill" id="progress"></div>
-    </div>
-    <div class="progress-label">
-      <span>Next refresh</span>
-      <span id="timer">5.0s</span>
-    </div>
-  </div>
-</div>
-
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
+const PASSWORD = 'lucaistderbeste';
 const INTERVAL = 5000;
 const LS_KEY = 'qrc_config';
 
-// Load config from localStorage or use defaults
-function loadConfig() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(LS_KEY));
-    if (saved) return saved;
-  } catch {}
-  return {
-    cardNr: 'V010476970',
-    guid: 'ECQ',
-    deviceId: 'b7e0a3e8-1edf-4e6c-b5d3-4ff2b1189c1e',
-  };
+const PROFILES = [
+  { name: 'Tam',     cardNr: 'V010476970', color: '#6366f1' },
+  { name: 'Alessia', cardNr: 'V010537711', color: '#ec4899' },
+];
+
+// ── State ──
+let config = { cardNr: '', guid: 'ECQ', deviceId: 'b7e0a3e8-1edf-4e6c-b5d3-4ff2b1189c1e' };
+let activeProfile = null;
+let mode = 'live';
+let startTime = performance.now();
+
+// ── Lock screen ──
+const lockScreen   = document.getElementById('lock-screen');
+const lockInput    = document.getElementById('lock-input');
+const profileScreen = document.getElementById('profile-screen');
+const appScreen    = document.getElementById('app-screen');
+
+lockInput.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (lockInput.value === PASSWORD) {
+    lockScreen.style.display = 'none';
+    showProfiles();
+  } else {
+    lockInput.classList.add('shake');
+    lockInput.value = '';
+    setTimeout(() => lockInput.classList.remove('shake'), 400);
+  }
+});
+
+// ── Profile picker ──
+function showProfiles() {
+  profileScreen.style.display = 'flex';
+  appScreen.style.display = 'none';
+  document.getElementById('gear-btn').style.display = 'none';
+
+  const list = document.getElementById('profile-list');
+  list.innerHTML = '';
+  PROFILES.forEach((p, i) => {
+    const btn = document.createElement('div');
+    btn.className = 'profile-btn';
+    btn.innerHTML = `
+      <div class="profile-avatar" style="background:${p.color}">${p.name[0]}</div>
+      <div class="profile-info">
+        <div class="profile-name">${p.name}</div>
+        <div class="profile-card">${p.cardNr}</div>
+      </div>`;
+    btn.onclick = () => selectProfile(i);
+    list.appendChild(btn);
+  });
 }
 
-let config = loadConfig();
-let mode = 'live'; // 'live' or 'onetime'
+function selectProfile(idx) {
+  activeProfile = PROFILES[idx];
+  config.cardNr = activeProfile.cardNr;
 
-// Populate fields from config
-document.getElementById('cfg-card').value = config.cardNr;
-document.getElementById('cfg-guid').value = config.guid;
-document.getElementById('cfg-device').value = config.deviceId;
+  // Load saved guid/device for this profile or use defaults
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS_KEY + '_' + activeProfile.cardNr));
+    if (saved) {
+      config.guid = saved.guid || config.guid;
+      config.deviceId = saved.deviceId || config.deviceId;
+    }
+  } catch {}
 
-// Panel toggle
-const panel = document.getElementById('panel');
-const overlay = document.getElementById('overlay');
-function openPanel() { panel.classList.add('open'); overlay.classList.add('open'); }
-function closePanel() { panel.classList.remove('open'); overlay.classList.remove('open'); }
-document.getElementById('gear-btn').onclick = openPanel;
-document.getElementById('panel-close').onclick = closePanel;
-overlay.onclick = closePanel;
+  profileScreen.style.display = 'none';
+  appScreen.style.display = 'flex';
+  document.getElementById('gear-btn').style.display = 'flex';
 
-// SHA-256
+  // Set top bar
+  document.getElementById('top-avatar').textContent = activeProfile.name[0];
+  document.getElementById('top-avatar').style.background = activeProfile.color;
+  document.getElementById('top-name').textContent = activeProfile.name;
+
+  // Populate settings
+  document.getElementById('cfg-card').value = config.cardNr;
+  document.getElementById('cfg-guid').value = config.guid;
+  document.getElementById('cfg-device').value = config.deviceId;
+
+  setMode('live');
+  refresh();
+}
+
+document.getElementById('top-bar').onclick = () => {
+  mode = 'live';
+  showProfiles();
+};
+
+// ── SHA-256 ──
 async function sha256hex(str) {
   const buf = new TextEncoder().encode(str);
   const hash = await crypto.subtle.digest('SHA-256', buf);
@@ -379,13 +584,12 @@ function renderQR(text) {
         ctx.fillRect(c * cellSize, r * cellSize, cellSize + 0.5, cellSize + 0.5);
 }
 
-// Elements
-let startTime = performance.now();
-const progressEl = document.getElementById('progress');
-const timerEl = document.getElementById('timer');
-const codeTextEl = document.getElementById('code-text');
+// ── Elements ──
+const progressEl  = document.getElementById('progress');
+const timerEl     = document.getElementById('timer');
+const codeTextEl  = document.getElementById('code-text');
 const progressWrap = document.getElementById('progress-wrap');
-const modeLabel = document.getElementById('mode-label');
+const modeLabel   = document.getElementById('mode-label');
 
 function setMode(m) {
   mode = m;
@@ -408,7 +612,7 @@ async function refresh() {
 }
 
 function tick() {
-  if (mode === 'live') {
+  if (mode === 'live' && activeProfile) {
     const elapsed = performance.now() - startTime;
     const pct = Math.min(elapsed / INTERVAL, 1);
     progressEl.style.width = (pct * 100) + '%';
@@ -418,28 +622,34 @@ function tick() {
   }
   requestAnimationFrame(tick);
 }
+requestAnimationFrame(tick);
 
-// Save config
+// ── Settings panel ──
+const panel   = document.getElementById('panel');
+const overlay = document.getElementById('overlay');
+function openPanel()  { panel.classList.add('open'); overlay.classList.add('open'); }
+function closePanel() { panel.classList.remove('open'); overlay.classList.remove('open'); }
+document.getElementById('gear-btn').onclick = openPanel;
+document.getElementById('panel-close').onclick = closePanel;
+overlay.onclick = closePanel;
+
 document.getElementById('btn-save').onclick = () => {
-  config.cardNr = document.getElementById('cfg-card').value.trim();
-  config.guid = document.getElementById('cfg-guid').value.trim();
+  config.cardNr   = document.getElementById('cfg-card').value.trim();
+  config.guid     = document.getElementById('cfg-guid').value.trim();
   config.deviceId = document.getElementById('cfg-device').value.trim();
-  localStorage.setItem(LS_KEY, JSON.stringify(config));
+  localStorage.setItem(LS_KEY + '_' + activeProfile.cardNr, JSON.stringify({ guid: config.guid, deviceId: config.deviceId }));
   setMode('live');
   refresh();
   closePanel();
 };
 
-// One-time QR
 document.getElementById('btn-onetime').onclick = async () => {
   const iatField = document.getElementById('cfg-iat').value.trim();
   const iat = iatField ? parseInt(iatField, 10) : Math.floor(Date.now() / 1000);
-  // Apply any unsaved field changes for this generation
-  config.cardNr = document.getElementById('cfg-card').value.trim();
-  config.guid = document.getElementById('cfg-guid').value.trim();
+  config.cardNr   = document.getElementById('cfg-card').value.trim();
+  config.guid     = document.getElementById('cfg-guid').value.trim();
   config.deviceId = document.getElementById('cfg-device').value.trim();
-  localStorage.setItem(LS_KEY, JSON.stringify(config));
-
+  localStorage.setItem(LS_KEY + '_' + activeProfile.cardNr, JSON.stringify({ guid: config.guid, deviceId: config.deviceId }));
   const code = await generateCode(iat);
   renderQR(code);
   codeTextEl.textContent = code;
@@ -447,17 +657,11 @@ document.getElementById('btn-onetime').onclick = async () => {
   closePanel();
 };
 
-// Resume live
 document.getElementById('btn-resume').onclick = () => {
   setMode('live');
   refresh();
   closePanel();
 };
-
-// Boot
-setMode('live');
-refresh();
-requestAnimationFrame(tick);
 </script>
 </body>
 </html>
